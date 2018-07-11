@@ -35,3 +35,49 @@ Overrides on a per case basis are inevitable, so if a simple utility class on th
 
 ### Avoid Inline CSS / CSS in JS
 Because we are building more than just a component library, but a style library as well, we need to consider that the way we style components should not rely on our React implementation.  Instead of maintaining two approaches (both in CSS and JS) we should strive to reach for our styles living solely in CSS and accessing them via classes.
+
+## Third-party Interactions
+
+### Redux Form
+
+For all components that are intended to be used with Redux Form (basically, any input we intend to change the values of a form) should follow a few key ideals.
+
+#### Component name contains `Field` or `Fields` suffix
+
+This is just to easily identify which components are meant to interact with Redux Form.  So if you're building an `Address` component, there should be a corresponding `AddressFields` that wraps `Address` in a `Fields` component (from Redux Form).  If you're building a `Toggle` component, the corresponding wrapped component `RadioField` that is wrapped in `Field`.
+
+#### Form components utilize `Field` props
+
+There are many props that you won't need to make use of, but there are a few that we should use to simplify the interactions between components and Redux Form (`input.value` and `input.onChange`);
+
+```javascript
+class Toggle extends PureComponent {
+  render() {
+    const {
+      children,
+      input: { value, onChange },
+    } = this.props
+    
+    return (
+      <a className="toggle-container" onClick={() => onChange(!value)}>
+        <span className="toggle">{value ? 'On' : 'Off'}</span>
+        {children}
+      </a>
+    )
+  }
+}
+```
+
+#### Wrapped components get all props passed through
+
+This is just extremely useful for not having to specific which props should get passed through, and having to constantly add to the list later down the road.
+
+```javascript
+class ToggleField extends PureComponent {
+  render() {
+    return (
+      <Field {...this.props} component={ToggleField} />
+    )
+  }
+}
+```
