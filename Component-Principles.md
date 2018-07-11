@@ -5,7 +5,7 @@ While you can get away with a lot of UI elements being stateless functional comp
 
 ## Props
 
-### Default state
+### Zero props = default state
 A component should be able to exist without any props set, in a default state.
 
 ### Enums over flags
