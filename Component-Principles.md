@@ -16,7 +16,7 @@ Composition is arguably components' strongest attribute.  We should reach for th
 If you need to pass functionality/scope from one component to another, do it with a render prop instead of higher order components.  It's more explicit.
 
 ## Render props over configuration
-Instead of passing an array of objects to be rendered by the component, perhaps it makes more sense to pass the actual DOM elements to be rendered.
+Instead of passing an array of objects to be rendered by the component, perhaps it makes more sense to pass the actual DOM elements to be rendered with any context that might be necessary to render them (the main reason you'd pass data to be rendered by the component).
 
 ## Boolean props default to false (name accordingly)
 While this can seem weird, it's for compatibility.  When adding something new, previous instances won't have that prop value set (undefined/falsey).  Defaulting the value to false will mean that existing uses remain the same while adding new functionality.
