@@ -1,3 +1,5 @@
+Below are a few principles to consider when building reusable and highly composable React components.  There are always exceptions, so these should be considered guidelines rather than rules (but exceptions should have very good reasons).
+
 ## Enums over flags
 If the option is going to be one or the other, don't allow both.  Utilize enums when there are options instead of flags - if two things being true at the same time doesn't make sense, we shouldn't do it.
 
@@ -21,3 +23,6 @@ While this can seem weird, it's for compatibility.  When adding something new, p
 
 ## React.PureComponent
 While you can get away with a lot of UI elements being stateless functional components, the moment you need to tie into the React component lifecycle, or organizing blocks into methods...you end up having to rewrite the component structure anyway.  To avoid this, I find it much more useful to just start by extending `React.PureComponent` from the start.
+
+## Avoid Inline CSS / CSS in JS
+Because we are building more than just a component library, but a style library as well, we need to consider that the way we style components should not rely on our React implementation.  Instead of maintaining two approaches (both in CSS and JS) we should strive to reach for our styles living solely in CSS and accessing them via classes.
