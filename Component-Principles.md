@@ -5,6 +5,9 @@ While you can get away with a lot of UI elements being stateless functional comp
 
 ## Props
 
+### Default state
+A component should be able to exist without any props set, in a default state.
+
 ### Enums over flags
 If the option is going to be one or the other, don't allow both.  Utilize enums when there are options instead of flags - if two things being true at the same time doesn't make sense, we shouldn't do it.
 
