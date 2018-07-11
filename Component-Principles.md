@@ -9,7 +9,11 @@ While you can get away with a lot of UI elements being stateless functional comp
 If the option is going to be one or the other, don't allow both.  Utilize enums when there are options instead of flags - if two things being true at the same time doesn't make sense, we shouldn't do it.
 
 ### Event props start with `on`
-This one doesn't really need an explanation.
+This one doesn't really need an explanation, but for the sake of formality:
+
+```javascript
+<Clickable onClick={doSomething} />
+```
 
 ### Boolean props default to false (name accordingly)
 While this can seem weird, it's for compatibility.  When adding something new, previous instances won't have that prop value set (undefined/falsey).  Defaulting the value to false will mean that existing uses remain the same while adding new functionality.
@@ -26,7 +30,14 @@ If you need to pass functionality/scope from one component to another, do it wit
 Instead of passing an array of objects to be rendered by the component, perhaps it makes more sense to pass the actual DOM elements to be rendered with any context that might be necessary to render them (the main reason you'd pass data to be rendered by the component).
 
 #### Render props start with `render`
-If it's obvious that what you're building will only have one render prop, use `children`.  But in all other cases, preface your prop name with `render` (e.g. `<HoverContainer renderOver={() => ()} renderOut={() => ()} />`.
+If it's obvious that what you're building will only have one render prop, use `children`.  But in all other cases, preface your prop name with `render`.
+
+```javascript
+<HoverContainer
+  renderOver={(props) => (<a />)}
+  renderOut={(props) => (<span />)}
+/>
+```
 
 ## Styles
 
