@@ -1,9 +1,9 @@
-## Creating a new component:
+## Creating a new component
 - Check to see if a similar component already exists in mc-components:
-  - YES! Use that, or abstract it out further to fit your needs
-  - NO! Check the masterclass repo directly. Is there a similar component there?
-    - YES! Can it be further abstracted to push it towards graduating to the mc-components library?
-    - NO! Add your new component to mc repo directly
+  - **YES!** Use that, or abstract it out further to fit your needs
+  - **NO!** Check the masterclass repo directly. Is there a similar component there?
+    - **YES!** Can it be further abstracted to push it towards graduating to the mc-components library?
+    - **NO!** Add your new component to mc repo directly
 
 ## When does a component "graduate" to mc-components?
 If you notice similar components being rebuilt / reused in multiple places:
