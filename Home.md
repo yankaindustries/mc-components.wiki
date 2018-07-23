@@ -1,5 +1,5 @@
 ## Creating a new component
-- Check to see if a similar component already exists in mc-components:
+Check to see if a similar component already exists in mc-components:
   - **YES!** Use that, or abstract it out further to fit your needs
   - **NO!** Check the masterclass repo directly. Is there a similar component there?
     - **YES!** Can it be further abstracted to push it towards graduating to the mc-components library?
