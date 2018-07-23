@@ -9,7 +9,7 @@ Check to see if a similar component already exists in mc-components:
 If you notice similar components being rebuilt / reused in multiple places:
 - Create an issue on the mc-components github:
   - Propose that you have a component that needs to be "graduated" to the mc-component library
-  - Link to at least 3 examples on masterclass.com where this component would be used
+  - Link to examples on masterclass.com where this component would be used (likely it won't graduate until there are at least 3 examples, but we can start conversation on components that we know will likely have more examples soon)
   - How can this be abstracted?
   - What components are being duplicated / would be replaced by your new abstracted component?
 - Everyone weighs in / suggests changes to make it a true abstraction
