@@ -18,3 +18,7 @@ Running `npm version` will:
 - Tag this version on github
 - Publish this release to `npmjs.org`
 
+Now publish your changes with
+```
+npm publish
+```
