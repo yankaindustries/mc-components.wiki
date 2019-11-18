@@ -1,9 +1,7 @@
 # Releasing mc-components
 - [Prerequisites](#Prerequisites)
 - [Versioning](#Versioning)
-- [Post-Publish](#Post-Publish)
-- [Drafting a Slack release](#Drafting-a-Slack-release)
-- [Drafting a Github release](#Drafting-a-Github-release)
+- [Drafting a release](#Drafting-a-release)
 - [Integrate](#Integrate)
 
 ## Prerequisites
@@ -44,19 +42,16 @@ Your release has:
 #### Major
 This is a big one.  Tons of new features, a rewrite, or a big architectural change that will require users to reimplement mc-components.  Odds are you'll never be versioning to major without the repo maintainers.
 
-
-## Post-Publish
+## Drafting a release
 Now that a new version of mc-components is on github and npm, you'll need to communicate what's been changed to the rest of the team.  
 
-#### Drafting a Slack release
-Compile a list of all commits on the `develop` branch (https://github.com/yankaindustries/mc-components/commits/develop)by looking at new commits since the previous version.
+Compile a list of all commits in this release (you can look on the `develop` branch to see any new commits).
 
-Here's a sample of a typical release message for posting to the #mc-components-dev channel in Slack:
+Now go to the [releases page](https://github.com/yankaindustries/mc-components/releases) and draft a new release!  Publishing your release should automatically push a message to Slack detailing the new version.  You can call attention to it with a `@here` to let the devs know a new version has been released.
 
-https://ourmasterclass.slack.com/archives/CGH3BN06M/p1572395956000400
+Here's a sample of a typical release message:
+
 ```
-mc-components has been versioned from `1.11.4` to `1.11.5`.
-
 This is a `patch` release and is backwards compatible!
 
 *Important Note for Devs!* - Moving forward we'd like to use the wrapping classes `.mc-theme-light` and `mc-theme-dark` instead of `mc-invert`.  You can read more on the storybook page at Utilities > Theme here: https://yankaindustries.github.io/mc-components/?path=/story/foundation-utilities--theme
@@ -79,13 +74,6 @@ Add better documentation for the icon sizing class helpers
 https://github.com/yankaindustries/mc-components/pull/606
 We had a few examples in storybook referencing assets on cloudfront, cloudinary, etc. This updates all assets to live in a folder called storybook-static which is compiled on yarn start as well as when assets are added. You can access any assets at `/path/to/file` and it should "just work"!
 ```
-
-#### Drafting a Github release
-In addition to notifying mc-components devs about the changes in this release, you should also post the same message to github as a release:
-
-https://github.com/yankaindustries/mc-components/releases
-
-Typically this is only done for minor or major releases, but we should most likely do this for patches as well.
 
 ### Integrate
 Now that mc-components has been versioned, you'll need to go to your main repo and update the package reference in the `package.json` file there, run `yarn install` and verify there are no breaking changes!
