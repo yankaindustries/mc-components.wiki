@@ -1,16 +1,19 @@
-## Contributing Code
-  - Create a branch off `develop`
-  - Create a PR with your changes
-  - Get the PR approved, and it will be merged into develop to be release with the next version bump.
+# Releasing mc-components
+- [Prerequisites](#Prerequisites)
+- [Versioning](#Versioning)
+- [Post-Publish](#Post-Publish)
+- [Drafting a Slack release](#Drafting-a-Slack-release)
+- [Drafting a Github release](#Drafting-a-Github-release)
+- [Integrate](#Integrate)
 
-## Releasing a new version of mc-components
+## Prerequisites
 Before being able to release, request permissions from an mc-components admin (@jstnjns or @stephenp).  You'll need to get access for:
 - Publishing on npmjs.com
 - Pushing directly to the `develop` branch
 
-Once you have permission:
+## Versioning
 - Check out the current `develop` branch (make sure to pull all changes!)
-- Run `npm version`, passing in `patch`, `minor`, or `major` like so:
+- Run `npm version`, passing in [`patch`](#Patch), [`minor`](#minor), or [`major`](#major) like so:
 
 ```
 npm version patch
@@ -22,7 +25,12 @@ Running `npm version` will:
 - Version the `package.json file`
 - Tag this version on 
 
-### Versioning criteria
+Now publish your release to `npmjs.org:
+```
+npm publish
+```
+
+
 You might be wondering how to determine what version your release warrants! We have the following guidelines:
 
 #### Patch
@@ -36,14 +44,8 @@ Your release has:
 #### Major
 This is a big one.  Tons of new features, a rewrite, or a big architectural change that will require users to reimplement mc-components.  Odds are you'll never be versioning to major without the repo maintainers.
 
-### Final Step!
-Publish your release to `npmjs.org:
 
-```
-npm publish
-```
-
-### After you've published
+## Post-Publish
 Now that a new version of mc-components is on github and npm, you'll need to communicate what's been changed to the rest of the team.  
 
 #### Drafting a Slack release
@@ -78,12 +80,12 @@ https://github.com/yankaindustries/mc-components/pull/606
 We had a few examples in storybook referencing assets on cloudfront, cloudinary, etc. This updates all assets to live in a folder called storybook-static which is compiled on yarn start as well as when assets are added. You can access any assets at `/path/to/file` and it should "just work"!
 ```
 
-#### Drafting a github release
+#### Drafting a Github release
 In addition to notifying mc-components devs about the changes in this release, you should also post the same message to github as a release:
 
 https://github.com/yankaindustries/mc-components/releases
 
 Typically this is only done for minor or major releases, but we should most likely do this for patches as well.
 
-### Integrate mc-components in your project
+### Integrate
 Now that mc-components has been versioned, you'll need to go to your main repo and update the package reference in the `package.json` file there, run `yarn install` and verify there are no breaking changes!
