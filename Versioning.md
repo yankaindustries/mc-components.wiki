@@ -8,6 +8,7 @@
 Before being able to release, request permissions from an mc-components admin (@jstnjns or @stephenp).  You'll need to get access for:
 - Publishing on npmjs.com
 - Pushing directly to the `develop` branch
+- Your terminal is logged in (`npm login`) and your npm account has 2FA
 
 ## Versioning
 - Check out the current `develop` branch (make sure to pull all changes!)
