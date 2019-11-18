@@ -49,31 +49,7 @@ Compile a list of all commits in this release (you can look on the `develop` bra
 
 Now go to the [releases page](https://github.com/yankaindustries/mc-components/releases) and draft a new release!  Publishing your release should automatically push a message to Slack detailing the new version.  You can call attention to it with a `@here` to let the devs know a new version has been released.
 
-Here's a sample of a typical release message:
-
-```
-This is a `patch` release and is backwards compatible!
-
-*Important Note for Devs!* - Moving forward we'd like to use the wrapping classes `.mc-theme-light` and `mc-theme-dark` instead of `mc-invert`.  You can read more on the storybook page at Utilities > Theme here: https://yankaindustries.github.io/mc-components/?path=/story/foundation-utilities--theme
-
-# Changelog
-
-*Fix hr text modifier color*
-https://github.com/yankaindustries/mc-components/pull/603
-Fixing hr text modifier inverted color according to Figma's design
-
-*Updating documentation for themes*
-https://github.com/yankaindustries/mc-components/pull/604
-Add documentation for the change from `mc-invert` to `mc-theme-light` and `mc-theme-dark`
-
-*Adding icon sizing documentation*
-https://github.com/yankaindustries/mc-components/pull/605
-Add better documentation for the icon sizing class helpers
-
-*Updating all assets to be local to storybook*
-https://github.com/yankaindustries/mc-components/pull/606
-We had a few examples in storybook referencing assets on cloudfront, cloudinary, etc. This updates all assets to live in a folder called storybook-static which is compiled on yarn start as well as when assets are added. You can access any assets at `/path/to/file` and it should "just work"!
-```
+Please reference [a previous release](https://github.com/yankaindustries/mc-components/releases/tag/v1.12.0) for an idea of what should be included.
 
 ### Integrate
 Now that mc-components has been versioned, you'll need to go to your main repo and update the package reference in the `package.json` file there, run `yarn install` and verify there are no breaking changes!
