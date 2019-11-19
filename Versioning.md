@@ -54,3 +54,5 @@ Please reference [a previous release](https://github.com/yankaindustries/mc-comp
 
 ### Integrate
 Now that mc-components has been versioned, you'll need to go to your main repo and update the package reference in the `package.json` file there, run `yarn install` and verify there are no breaking changes!
+
+You can do some visual regression testing using the [browser automation suite](http://browser-automation-dev.s3-website-us-east-1.amazonaws.com/yankaindustries/masterclass/staging/suite-execution/b1335ce0-0a56-11ea-9466-19c9c5760508) we've set up.
