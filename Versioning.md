@@ -2,6 +2,7 @@
 - [Prerequisites](#Prerequisites)
 - [Versioning](#Versioning)
 - [Drafting a release](#Drafting-a-release)
+- [Update Storybook](#Update-Storybook)
 - [Integrate](#Integrate)
 
 ## Prerequisites
@@ -51,6 +52,9 @@ Compile a list of all commits in this release (you can look on the `develop` bra
 Now go to the [releases page](https://github.com/yankaindustries/mc-components/releases) and draft a new release!  Publishing your release should automatically push a message to Slack detailing the new version.  You can call attention to it with a `@here` to let the devs know a new version has been released.
 
 Please reference [a previous release](https://github.com/yankaindustries/mc-components/releases/tag/v1.12.0) for an idea of what should be included.
+
+### Update Storybook
+`yarn deploy` - simple as pie
 
 ### Integrate
 Now that mc-components has been versioned, you'll need to go to your main repo and update the package reference in the `package.json` file there, run `yarn install` and verify there are no breaking changes!
