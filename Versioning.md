@@ -25,7 +25,7 @@ Running `npm version` will:
 - Version the `package.json file`
 - Tag this version in the repo
 
-Now publish your release to `npmjs.org`:
+Now publish your release to [npmjs.com](https://www.npmjs.com/package/mc-components):
 ```
 npm publish
 ```
