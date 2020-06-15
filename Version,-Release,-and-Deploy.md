@@ -8,11 +8,11 @@
 ## Prerequisites
 Before being able to release, request permissions from an mc-components admin (@jstnjns or @stephenp).  You'll need to get access for:
 - Publishing on npmjs.com
-- Pushing directly to the `master` branch
+- Pushing directly to the `main` branch
 - Your terminal is logged in (`npm login`) and your npm account has 2FA
 
 ## Versioning
-- Check out the current `master` branch (make sure to pull all changes!)
+- Check out the current `main` branch (make sure to pull all changes!)
 - Run `npm version`, passing in [`patch`](#Patch), [`minor`](#minor), or [`major`](#major) like so:
 
 ```
@@ -47,7 +47,7 @@ This is a big one.  Tons of new features, a rewrite, or a big architectural chan
 ## Drafting a release
 Now that a new version of mc-components is on github and npm, you'll need to communicate what's been changed to the rest of the team.  
 
-Compile a list of all commits in this release (you can look on the `master` branch to see any new commits).
+Compile a list of all commits in this release (you can look on the `main` branch to see any new commits).
 
 Now go to the [releases page](https://github.com/yankaindustries/mc-components/releases) and draft a new release!  Publishing your release should automatically push a message to Slack detailing the new version.  You can call attention to it with a `@here` to let the devs know a new version has been released.
 
